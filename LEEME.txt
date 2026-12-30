@@ -1,33 +1,55 @@
 Impulso — Editor gratis para pantallas (Arduino / ESP32)
 ========================================================
 
-Impulso es ahora una versión gratis tipo Lopaka, sin cuenta y sin pagar:
+Impulso es una versión gratis tipo Lopaka, sin cuenta y sin pagar:
 diseñas pantallas y te genera código listo para pegar en tu proyecto.
 
 ENLACE PUBLICADO
 https://hailemdev.github.io/impulso-editor/
 
 CÓMO SE USA (3 pasos)
-1) Elige pantalla y plataforma (a la izquierda): Adafruit GFX, TFT_eSPI,
-   U8g2, LVGL, ESPHome, MicroPython o Web (HTML/CSS), y el tamaño
-   (128x64, 240x320, 320x240, etc. o personalizado).
-2) Añade capas con las herramientas de arriba: Texto, Icono, Rectángulo,
-   Círculo, Línea y Botón. Arrástralas en el lienzo o pon X/Y en píxeles
-   en el Inspector.
-3) Abajo tienes el código en vivo: Copiar código o Descargar (.cpp/.c/.yaml/.py).
-   El botón "HTML de la escena" descarga tu escena web animada.
+1) Elige plataforma y tamaño con el engranaje ⚙ de arriba
+   (Ajustes del proyecto): Adafruit GFX, TFT_eSPI, U8g2, LVGL,
+   ESPHome, MicroPython o Web (HTML/CSS); tamaños 128x64, 240x320,
+   320x240, etc. o personalizado.
+2) Añade capas con la barra de herramientas sobre el lienzo: Texto,
+   Icono, Rectángulo, Círculo, Elipse, Línea, Triángulo, Polígono,
+   Botón y Pintar (arrastra sobre la pantalla para dibujar tu trazo).
+   Arrástralas en el lienzo o pon X/Y en píxeles en el Inspector.
+3) Abajo tienes el código en vivo, con pestaña por pantalla:
+   Copiar o Descargar (.cpp/.c/.yaml/.py). El botón
+   "HTML de la escena" descarga tu escena web animada.
 
 PANTALLAS Y CAPAS (como Lopaka)
-- Botón "+ Nueva" crea pantallas; puedes duplicarlas, renombrarlas y
-  borrarlas. Cada pantalla guarda tus capas (hasta 40) y su fondo.
-  La plataforma y el tamaño son del proyecto: cambian todas las pantallas.
-- En "Capas" el ojo 👁 oculta una capa: no se ve en el lienzo ni sale
-  en el código generado.
-- Inspector: nombre de capa, texto/icono, X/Y en píxeles de tu pantalla,
-  tamaño, ancho/alto, grosor, color, fondo del texto, relleno, giro 90°
-  y animación (solo prototipo web; en embebido queda indicada en el código).
-- Atajos (fuera de los campos de texto): V seleccionar, T texto, I icono,
-  R rectángulo, C círculo, L línea, B botón, Supr eliminar.
+- Botón "+ Nueva" (en Capas) crea pantallas; puedes duplicarlas,
+  renombrarlas y borrarlas. Cada pantalla guarda tus capas (hasta 40),
+  su fondo y tu código propio fuera de las zonas generadas.
+  La plataforma y el tamaño son del proyecto: cambian todas.
+- Árbol de capas a la izquierda: expande cada pantalla, selecciona
+  capas de cualquier pantalla y reordena arrastrando ☰.
+- Ojo 👁: oculta una capa (no se ve ni sale en el código).
+  Candado 🔒: bloquea la capa (no se mueve ni se borra; también
+  puedes marcar "Bloqueada" en el Inspector).
+- Inspector: alinear (izquierda/centro/derecha/arriba/abajo), nombre,
+  texto/icono, X/Y en píxeles, tamaño, ancho/alto, grosor, color,
+  fondo del texto, relleno, giro 90° y animación (solo prototipo web;
+  en embebido queda indicada en el código).
+- Herramientas extra: Deshacer/Rehacer (↶ ↷), Zoom +/−, Ajustar a la
+  vista (todo al 100%), Rejilla (cada 10 px → cada 1 px → sin rejilla),
+  color de fondo, y ocultar el Inspector con ›.
+- Paneles redimensionables: arrastra el borde entre Capas y el lienzo,
+  o el borde sobre el código. Doble clic en ese borde contrae el código.
+- Atajos (fuera de los campos de texto): V seleccionar, T texto,
+  I icono, P pintar, R rectángulo, C círculo, E elipse, L línea,
+  B botón, Supr eliminar, Ctrl+Z deshacer, Ctrl+Y rehacer,
+  Esc herramienta seleccionar, Ctrl+S guardar.
+
+TU CÓDIGO JUNTO AL GENERADO
+El código viene entre marcadores [BEGIN impulso generated] y
+[END impulso generated]. Lo de en medio lo genera Impulso y se
+actualiza solo; lo que escribas ANTES del BEGIN o DESPUÉS del END
+se guarda por pantalla y nunca se borra al editar capas.
+A la derecha verás chips de Fuentes e Imágenes que usará el código.
 
 GUARDADO
 Todo se guarda solo en tu navegador (localStorage), sin cuenta.
@@ -39,10 +61,14 @@ LÍMITES QUE DEBES SABER
 - Los iconos emoji son marca de posición en el lienzo. En código embebido
   se emiten como placeholder XBM 16x16 (o #include "imagen_<capa>.h" si
   marcas "Incluir archivos de imagen"): sustitúyelos por tu bitmap.
+- En pantallas monocromo (U8g2 y similares) la elipse se aproxima con
+  un círculo, y triángulo/polígono/pintar salen como contorno de
+  segmentos. En LVGL salen como puntos unidos con lv_line.
 - Las animaciones funcionan en la versión Web (HTML de la escena). En
   embebido quedan como comentarios/helpers para que las animes tú.
 - En ESPHome cambia el platform/model si tu pantalla no es ILI9341.
 - El texto se centra de forma aproximada (ancho estimado por carácter).
+- Pintar guarda hasta 600 puntos por trazo y lo simplifica al dibujar.
 
 ARCHIVOS
 - index.html: la app completa (un solo archivo, sin instalar nada).
