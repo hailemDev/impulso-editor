@@ -1,9 +1,51 @@
-IMPULSO — Editor visual para la web
+Impulso — Editor gratis para pantallas (Arduino / ESP32)
+========================================================
 
-Abre index.html en Chrome, Edge, Firefox o Safari reciente. No requiere instalación ni cuenta. No se eligió un sistema operativo.
+Impulso es ahora una versión gratis tipo Lopaka, sin cuenta y sin pagar:
+diseñas pantallas y te genera código listo para pegar en tu proyecto.
 
-1. Añade texto, stickers o botones; selecciona y arrastra para colocarlos.
-2. Ajusta tamaño, efectos y tiempos, y usa Reproducir para revisar la escena. No abre los enlaces mientras editas. Para ponerle un enlace al botón puedes escribir la dirección con o sin https://.
-3. Exportar permite copiar un bloque HTML + CSS o descargar una página HTML independiente. Los efectos se pueden activar al cargar, con cursor/foco o al mantener pulsado. El botón con enlace navega normalmente en la página exportada.
+ENLACE PUBLICADO
+https://hailemdev.github.io/impulso-editor/
 
-Guarda automáticamente una escena en el navegador cuando este permite el almacenamiento local. No guarda en la nube ni altera WebSlides. La web está publicada en GitHub Pages.
+CÓMO SE USA (3 pasos)
+1) Elige pantalla y plataforma (a la izquierda): Adafruit GFX, TFT_eSPI,
+   U8g2, LVGL, ESPHome, MicroPython o Web (HTML/CSS), y el tamaño
+   (128x64, 240x320, 320x240, etc. o personalizado).
+2) Añade capas con las herramientas de arriba: Texto, Icono, Rectángulo,
+   Círculo, Línea y Botón. Arrástralas en el lienzo o pon X/Y en píxeles
+   en el Inspector.
+3) Abajo tienes el código en vivo: Copiar código o Descargar (.cpp/.c/.yaml/.py).
+   El botón "HTML de la escena" descarga tu escena web animada.
+
+PANTALLAS Y CAPAS (como Lopaka)
+- Botón "+ Nueva" crea pantallas; puedes duplicarlas, renombrarlas y
+  borrarlas. Cada pantalla guarda tus capas (hasta 40) y su fondo.
+  La plataforma y el tamaño son del proyecto: cambian todas las pantallas.
+- En "Capas" el ojo 👁 oculta una capa: no se ve en el lienzo ni sale
+  en el código generado.
+- Inspector: nombre de capa, texto/icono, X/Y en píxeles de tu pantalla,
+  tamaño, ancho/alto, grosor, color, fondo del texto, relleno, giro 90°
+  y animación (solo prototipo web; en embebido queda indicada en el código).
+- Atajos (fuera de los campos de texto): V seleccionar, T texto, I icono,
+  R rectángulo, C círculo, L línea, B botón, Supr eliminar.
+
+GUARDADO
+Todo se guarda solo en tu navegador (localStorage), sin cuenta.
+Si venías de la versión anterior, tu escena se conserva como "Pantalla 1".
+
+LÍMITES QUE DEBES SABER
+- El código es un punto de partida: ajústalo a tu objeto de pantalla
+  (tft/u8g2), tu controlador y tus fuentes reales.
+- Los iconos emoji son marca de posición en el lienzo. En código embebido
+  se emiten como placeholder XBM 16x16 (o #include "imagen_<capa>.h" si
+  marcas "Incluir archivos de imagen"): sustitúyelos por tu bitmap.
+- Las animaciones funcionan en la versión Web (HTML de la escena). En
+  embebido quedan como comentarios/helpers para que las animes tú.
+- En ESPHome cambia el platform/model si tu pantalla no es ILI9341.
+- El texto se centra de forma aproximada (ancho estimado por carácter).
+
+ARCHIVOS
+- index.html: la app completa (un solo archivo, sin instalar nada).
+- LEEME.txt: este manual.
+
+Para abrir sin conexión: copia index.html a tu teléfono/PC y ábrelo en Chrome.
