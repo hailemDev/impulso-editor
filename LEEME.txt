@@ -1,0 +1,9 @@
+IMPULSO — Editor visual para la web
+
+Abre index.html en Chrome, Edge, Firefox o Safari reciente. No requiere instalación ni cuenta. No se eligió un sistema operativo.
+
+1. Añade texto, stickers o botones; selecciona y arrastra para colocarlos.
+2. Ajusta tamaño, efectos y tiempos, y usa Reproducir para revisar la escena. No abre los enlaces mientras editas. Para ponerle un enlace al botón usa una dirección completa http:// o https://.
+3. Exportar permite copiar un bloque HTML + CSS o descargar una página HTML independiente. Los efectos se pueden activar al cargar, con cursor/foco o al mantener pulsado. El botón con enlace navega normalmente en la página exportada.
+
+Guarda automáticamente una escena en el navegador cuando este permite el almacenamiento local. No guarda en la nube ni altera WebSlides. La web no está publicada. Si luego decides alojarla en GitHub Pages, sube index.html a la carpeta de publicación.
