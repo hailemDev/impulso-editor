@@ -495,7 +495,7 @@ const fontTft=fs=>fs<=14?2:fs<=24?4:6;
 const fontEsphome=fs=>{const L=[12,16,20,24,28,36,48];return L.find(v=>v>=fs)||48};
 function pseudoBytes(seedStr){
   let h=7;for(const ch of seedStr)h=(h*31+ch.charCodeAt(0))>>>0;
-  return Array.from({length:32},(_,i)=>'0x'+(((h>>(i%4*8))+i*29)%256).toString(16).toUpperCase().padStart(2,'0')).join(', ');
+  return Array.from({length:32},(_,i)=>'0x'+(((h>>>(i%4*8))+i*29)&255).toString(16).toUpperCase().padStart(2,'0')).join(', ');
 }
 function cppGen(key){
   const code=state.code,mono=key==='u8g2',obj=mono?'u8g2':'tft';
